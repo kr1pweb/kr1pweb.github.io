@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet — Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar">
+    <div class="side-head">
+      <span class="brand">Carnet</span>
+      <button id="newChat" class="btn primary">Nouveau chat</button>
+    </div>
+    <input id="search" type="search" placeholder="Rechercher dans l’historique" aria-label="Rechercher">
+    <nav id="chatList" aria-label="Historique des chats"></nav>
+    <div class="side-foot">
+      <button id="openSettings" class="btn ghost">Réglages</button>
+      <button id="theme" class="btn ghost" aria-label="Changer de thème">Thème</button>
+    </div>
+  </aside>
+  <div id="scrim"></div>
+
+  <main>
+    <header class="top">
+      <button id="menu" class="btn ghost menu-btn">Chats</button>
+      <input id="title" aria-label="Titre du chat" placeholder="Sans titre">
+      <button id="toggleCtx" class="btn ghost" aria-expanded="false">Contexte</button>
+    </header>
+
+    <section id="ctxPanel" hidden>
+      <label for="ctx">Contexte de ce chat</label>
+      <textarea id="ctx" rows="3" placeholder="Ex. : Tu es mon relecteur. Réponds en français, de façon concise."></textarea>
+      <p class="hint">Envoyé avec chaque message de ce chat uniquement. La conversation entière est aussi transmise.</p>
+    </section>
+
+    <div id="messages" aria-live="polite"></div>
+
+    <form id="composer">
+      <textarea id="input" rows="1" placeholder="Écrire un message" aria-label="Message"></textarea>
+      <button id="send" class="btn primary" type="submit">Envoyer</button>
+    </form>
+  </main>
+</div>
+
+<dialog id="settings">
+  <form method="dialog" id="settingsForm">
+    <h2>Réglages</h2>
+    <label>Clé API <span class="opt">(facultative si l’API n’en demande pas)</span>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="sk-…">
+    </label>
+    <label>URL de l’API
+      <input id="baseUrl" type="url" placeholder="https://api.mwapi.dev/v1">
+    </label>
+    <label>Modèle
+      <input id="model" list="models" placeholder="gpt-6.1-sol">
+      <datalist id="models"></datalist>
+    </label>
+    <p class="hint">Ces réglages restent dans le stockage local de ce navigateur. Rien n’est envoyé ailleurs qu’à l’URL ci-dessus.</p>
+    <div class="row">
+      <button type="button" id="loadModels" class="btn ghost">Charger les modèles</button>
+      <span class="spacer"></span>
+      <button type="button" id="closeSettings" class="btn ghost">Annuler</button>
+      <button type="submit" class="btn primary">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
